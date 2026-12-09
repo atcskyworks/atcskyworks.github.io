@@ -111,26 +111,57 @@
     });
   }
 
-  // Quote form: compose an email to info@atcskyworks.com (stage 1).
-  // Stage 3: replace with a hosted form handler so no mail app is needed.
+  // Quote form: submit in-page to the hosted form handler (FormSubmit),
+  // which delivers the request to info@atcskyworks.com. No mail app needed.
+  // Without JavaScript the form falls back to a normal POST to the same
+  // handler (see the form's action attribute in contact.html).
   var form = document.getElementById('quote-form');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var status = document.getElementById('form-status');
+      var btn = document.getElementById('quote-submit');
       var d = new FormData(form);
-      var lines = [
-        'Name: ' + (d.get('name') || ''),
-        'Email: ' + (d.get('email') || ''),
-        'Service needed: ' + (d.get('service') || ''),
-        'Property address or location: ' + (d.get('location') || ''),
-        'Timeline: ' + (d.get('timeline') || ''),
-        '',
-        'Project details:',
-        (d.get('details') || '')
-      ];
-      var subject = encodeURIComponent('Quote request — ' + (d.get('service') || 'ATC SkyWorks'));
-      var body = encodeURIComponent(lines.join('\n'));
-      window.location.href = 'mailto:info@atcskyworks.com?subject=' + subject + '&body=' + body;
+      function show(kind, msg) {
+        if (!status) return;
+        status.hidden = false;
+        status.className = 'form-status ' + kind;
+        status.textContent = msg;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      show('sending', 'Sending your request…');
+      fetch('https://formsubmit.co/ajax/info@atcskyworks.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: d.get('name') || '',
+          email: d.get('email') || '',
+          phone: d.get('phone') || '',
+          service: d.get('service') || '',
+          location: d.get('location') || '',
+          timeline: d.get('timeline') || '',
+          details: d.get('details') || '',
+          _subject: 'New quote request — ATC SkyWorks website',
+          _template: 'table',
+          _captcha: 'false',
+          _honey: d.get('_honey') || ''
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        // FormSubmit answers HTTP 200 with success:"false" when the form
+        // endpoint is not yet activated or a submission is rejected.
+        if (!data || String(data.success) !== 'true') {
+          throw new Error((data && data.message) || 'Submission rejected');
+        }
+        form.reset();
+        show('success', 'Thank you — your request has been sent. We will review it and reply by email shortly. If it is urgent, call us at (678) 939-3088.');
+      }).catch(function () {
+        show('error', 'Something went wrong and your request was not sent. Please try again, email us at info@atcskyworks.com, or call (678) 939-3088.');
+      }).finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = 'Send Request'; }
+      });
     });
   }
 })();

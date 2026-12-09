@@ -39,12 +39,19 @@
 
 <section class="section" style="padding-top:52px">
   <div class="wrap form-grid">
-    <form id="quote-form">
+    <form id="quote-form" action="https://formsubmit.co/info@atcskyworks.com" method="POST">
+      <input type="hidden" name="_subject" value="New quote request — ATC SkyWorks website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Name
         <input type="text" name="name" autocomplete="name" required>
       </label>
       <label>Email
         <input type="email" name="email" autocomplete="email" required>
+      </label>
+      <label>Phone <span class="opt">(optional)</span>
+        <input type="tel" name="phone" autocomplete="tel">
       </label>
       <label>Service needed
         <select name="service" required>
@@ -59,16 +66,17 @@
         </select>
       </label>
       <label>Property address or location
-        <input type="text" name="location" autocomplete="street-address">
+        <input type="text" name="location" autocomplete="street-address" required>
       </label>
       <label>Timeline
-        <input type="text" name="timeline" placeholder="e.g. This week, by end of month, ongoing">
+        <input type="text" name="timeline" placeholder="e.g. This week, by end of month, ongoing" required>
       </label>
       <label>Project details
-        <textarea name="details" placeholder="Property type, size, what you need documented, access notes…"></textarea>
+        <textarea name="details" placeholder="Property type, size, what you need documented, access notes…" required></textarea>
       </label>
-      <button class="btn" type="submit">Send Request</button>
-      <p class="muted" style="font-size:.9rem;margin:0">Submitting opens your email app with the request addressed to info@atcskyworks.com. Prefer to talk? Call <a href="tel:+16789393088">(678) 939-3088</a>.</p>
+      <button class="btn" type="submit" id="quote-submit">Send Request</button>
+      <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+      <p class="muted" style="font-size:.9rem;margin:0">Your request is sent straight to our inbox from this page — no email app needed. Prefer to talk? Call <a href="tel:+16789393088">(678) 939-3088</a>.</p>
     </form>
 
     <aside class="contact-card">

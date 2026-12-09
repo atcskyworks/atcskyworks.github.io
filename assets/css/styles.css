@@ -192,3 +192,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .social-link{display:inline-flex;align-items:center;gap:10px}
 .social-link .social-icon{width:26px;height:26px;flex:none;display:block}
 .social-link:hover span{text-decoration:underline}
+
+/* --- Staging additions (Dec 2026 website adjustments) --- */
+.hero .hero-who{font-size:1.06rem;color:#dbe7f7;max-width:640px;margin:-.6em 0 1.9em;line-height:1.55}
+.repeat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;margin-top:34px}
+.repeat-card{margin:0;background:var(--navy-800);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.repeat-card .pf-media{border-radius:0}
+.repeat-card figcaption{padding:16px 18px;color:var(--muted);font-size:.94rem;line-height:1.5}
+.repeat-card figcaption strong{color:var(--text)}
+.ph-box{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:repeating-linear-gradient(45deg,rgba(120,160,220,.06) 0 14px,rgba(120,160,220,.12) 14px 28px);border-bottom:1px dashed var(--line)}
+.ph-tag{font-size:.68rem;letter-spacing:.22em;font-weight:800;color:var(--cyan);border:1px solid var(--cyan);border-radius:999px;padding:.35em .9em}
+.ph-note{color:var(--muted);font-size:.9rem;line-height:1.5}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+label .opt{color:var(--muted);font-weight:400;font-size:.85em}
+.form-status{border-radius:11px;padding:.85em 1em;font-size:.95rem;line-height:1.5}
+.form-status.sending{background:var(--navy-800);border:1px solid var(--line);color:var(--muted)}
+.form-status.success{background:rgba(46,160,90,.16);border:1px solid rgba(46,190,110,.55);color:#b9f0d2}
+.form-status.error{background:rgba(200,60,60,.14);border:1px solid rgba(230,90,90,.55);color:#f6c9c9}
